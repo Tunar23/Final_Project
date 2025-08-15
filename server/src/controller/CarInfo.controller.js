@@ -130,7 +130,6 @@ const getAllCarInfo = async (req, res) => {
 // Get Car Info for Admin ...
 
 const getSingleCarAdmin = async (req, res) => {
-  const id = req.params.id;
   try {
     const car = await CarInfoModel.findById(id)
       .populate("categoryId", "brand")

@@ -1,17 +1,21 @@
 
-
-admin 01
+car-Renter 01
 username Rama Cabrera
 password rama431908Cabrea
 email ramaCab1995@gmail.com
 
 
-admin 02
+admin 01
 username Lev Dixon
 email levDixon1990@gmail.com
 password LevDixon1298
-phone +1 (142) 196-1011
 
+
+
+customer 01
+username Micah Mcclure
+email micahMcclure3490@gmil.com
+password micah90431Mcclure
 
 albion MongoDB: 
 password: x2Fud58YpCxN7Z5T

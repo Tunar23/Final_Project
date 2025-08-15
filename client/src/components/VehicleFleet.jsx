@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FetchData } from "../Api/carsApi";
+import { fetchData } from "../Api/carsApi";
 
 
 const VehicleFleet = () => {
@@ -8,7 +8,7 @@ const VehicleFleet = () => {
   useEffect(() => {
   const getCars = async () => {
     try {
-      const data = await FetchData();
+      const data = await fetchData();
       console.log("Gələn maşınlar:", data);
 
       if (!data || !Array.isArray(data.car)) {
