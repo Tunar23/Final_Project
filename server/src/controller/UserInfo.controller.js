@@ -1,30 +1,21 @@
-const UserCatModel = require("../model/UserCat.model");
 const UserInfoModel = require("../model/UserInfo.model");
 const bcrypt = require("bcrypt");
 
 // User info create ...
-
 const createUserInfo = async (req, res) => {
-  const { categoryId, username, email, password } = req.body;
-  const image = req.file;
+  const { username, email, password, role } = req.body;
   try {
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(password, saltRounds);
 
     const user = {
-      categoryId,
       username,
       email,
       password: hashedPassword,
-      image: image.path,
+      role: role ? role : "Customer"
     };
 
     const UserCreated = await UserInfoModel.create(user);
-    await UserCatModel.findByIdAndUpdate(
-      categoryId,
-      { $push: { children: UserCreated._id } },
-      { new: true, useFindAndModify: false }
-    );
     res.status(201).json({ message: "User created successfully", UserCreated });
   } catch (error) {
     console.log("Error creating user info:", error.message);
@@ -33,23 +24,22 @@ const createUserInfo = async (req, res) => {
 };
 
 // User info edit ...
-
 const editUserInfo = async (req, res) => {
   const { id } = req.params;
-  const { categoryId, username, eamil, password } = req.body;
-  const image = req.file;
+  const { username, email, password, role } = req.body;
+
   try {
     const user = await UserInfoModel.findById(id);
     if (!user || user.isDelete) {
       return res.status(404).json({ message: "User not found" });
     }
 
-    user.categoryId = categoryId || user.categoryId;
     user.username = username || user.username;
-    user.email = eamil || user.email;
-    user.image = image ? image.filename : user.image;
+    user.email = email || user.email;
+    user.role = role || user.role;
 
     if (password) {
+      const saltRounds = 10;
       const hashedPassword = await bcrypt.hash(password, saltRounds);
       user.password = hashedPassword;
     }
@@ -62,8 +52,7 @@ const editUserInfo = async (req, res) => {
   }
 };
 
-// User info delete ...
-
+// User info delete (soft delete) ...
 const deleteUser = async (req, res) => {
   const { id } = req.params;
 
@@ -73,27 +62,12 @@ const deleteUser = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const list = new Set();
-
-    // Rekursiv Funksiya
-    async function treeFunction(id) {
-      list.add(id.toString());
-      if (user?.children?.length) {
-        for (const childId of user.children) {
-          await treeFunction(childId);
-        }
-      }
-    }
-    await treeFunction(id);
-
-    const userIds = Array.from(list);
-
-    // Delete user info
-    await UserInfoModel.deleteMany({ categoryId: { $in: userIds } });
+    user.isDelete = true; // soft delete
+    await user.save();
 
     res.status(200).json({
       message: "User deleted successfully",
-      userIds,
+      userId: user._id,
     });
   } catch (error) {
     console.log("Error deleting user info:", error.message);
@@ -102,14 +76,14 @@ const deleteUser = async (req, res) => {
 };
 
 // User info get all ...
-
 const getAllUser = async (req, res) => {
   try {
-    const user = await UserInfoModel.find().populate("categoryId", "name");
+    const users = await UserInfoModel.find({ isDelete: false });
+
     res.status(200).json({
-      message: "User info retrieved successfully",
-      user,
-      total: user.length,
+      message: "User Info Retrieved Successfully",
+      users,
+      total: users.length,
     });
   } catch (error) {
     console.log("Error getting all user info:", error.message);
@@ -118,13 +92,10 @@ const getAllUser = async (req, res) => {
 };
 
 // User info get for admin ...
-
 const getUserForAdmin = async (req, res) => {
-  const id = req.params.id;
+  const { id } = req.params;
   try {
-    const user = await UserInfoModel.findById(id)
-      .populate("categoryId", "name")
-      .where({ isDelete: false });
+    const user = await UserInfoModel.findById(id).where({ isDelete: false });
 
     if (!user) {
       return res.status(404).json({
@@ -133,7 +104,7 @@ const getUserForAdmin = async (req, res) => {
       });
     }
     res.status(200).json({
-      message: "User info retrieved successfully",
+      message: "User Info Retrieved Successfully",
       user,
     });
   } catch (error) {
@@ -143,21 +114,23 @@ const getUserForAdmin = async (req, res) => {
 };
 
 // Get Single User info ...
-
 const getSingleUserInfo = async (req, res) => {
-  const id = req.params.id;
+  const { id } = req.params;
   try {
-    const user = await UserInfoModel.findById(id)
-      .populate("categoryId", "name")
-      .where({ isActive: true });
+    const user = await UserInfoModel.findById(id).where({
+      isActive: true,
+      isDelete: false,
+    });
+
     if (!user) {
       return res.status(404).json({
         message: "User not found",
         error: "User not found",
       });
     }
+
     res.status(200).json({
-      message: "User info retrieved successfully",
+      message: "User Info Retrieved Successfully",
       user,
     });
   } catch (error) {

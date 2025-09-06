@@ -2,26 +2,23 @@ const { default: mongoose } = require('mongoose');
 
 
 const UserInfoSchema = mongoose.Schema({
-    categoryId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'UserCat',
-        required: true
-    },
     username: {
         type: String,
         required: true
     },
     email: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     password: {
         type: String,
         required: true  
     },
-    image: {
+     role: {
         type: String,
-        required: true
+        enum: ["Admin", "CarRenter", "Customer"],
+        default: "Customer"
     },
     isActive: {
         type: Boolean,

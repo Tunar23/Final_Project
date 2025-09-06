@@ -1,0 +1,10 @@
+@media(max-width: 768px) {
+    .quality {
+        h2 {
+            font-size: 28px;
+        }
+    }
+    .col-quality-a {
+        flex-direction: column;
+    }
+}

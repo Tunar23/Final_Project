@@ -1,0 +1,19 @@
+@media (max-width: 768px) {
+    .text-area {
+        h1 {
+            font-size: 32px;
+            width: 300px;
+        }
+
+        p {
+            font-size: 14px;
+            width: 300px;
+        }
+
+        .ctn {
+            padding: 3px 15px;
+            font-weight: 300;
+            font-size: 14px;
+        }
+    }
+}

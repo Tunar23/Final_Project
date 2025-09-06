@@ -1,0 +1,11 @@
+@media (max-width: 768px) {
+  .sign-ctn {
+    margin: 0px;
+  }
+  .btn-sc {
+    padding: 3px 5px;
+  }
+  .bnt {
+    margin-right: 10px;
+  }
+}

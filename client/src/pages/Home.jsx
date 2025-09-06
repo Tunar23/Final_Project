@@ -1,43 +1,55 @@
 import { Link } from "react-router-dom";
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { useEffect } from "react";
+import "../Css/Responsive/intro.css";
 import VehicleFleet from "../components/VehicleFleet";
-
+import QualityForClient from "../components/QualityForClient";
+import FeaturesHighlight from "../components/FeaturesHighlight";
+import { useEffect } from "react";
+import Aos from "aos";
+import Testimonials from "../components/Testimonials";
+import StatsSection from "../components/StatsUp";
+import CarBrandSlider from "../components/Carusel";
 
 function Home() {
-
-  useEffect (() =>{
-   AOS.init({
-   duration: 1000,
-   once: true,
-   });
+  useEffect(() => {
+    Aos.init({
+      duration: 1500,
+      once: true,
+    });
   }, []);
   return (
     <div>
-      <section className="intro relative">
-        <div className="text-area container mt-[20px]">
-          <div className="heading mb-[20px]" data-aos="fade-left">
-            <h1 className="text-[52px] text-white tracking-[-2px] leading-[52px] font-medium w-[500px]">
-              Explore the world with comfortable car
-            </h1>
-          </div>
-          <div className="desc mb-[20px]" data-aos="fade-left">
-            <p className="text-[18px] tracking-[0.1px] mt-[0px] font-normal w-[500px] text-[#ffffffbf]">
+      <section className="intro">
+        <div className="text-area container col-lg-6">
+          <div data-aos="fade-right">
+            <h1>Explore the world with comfortable car</h1>
+            <p>
               Embark on unforgettable adventures and discover the world in
               unparalleled comfort and style with our fleet of exceptionally
               comfortable cars.
             </p>
-          </div>
-          <div>
-            <button className="btn text-white font-medium" data-aos="fade-left">
-              <Link to="/book">Choose a Car</Link>
-            </button>
+            <Link to="/book">
+              <button className="ctn">Choose a Car</button>
+            </Link>
           </div>
         </div>
       </section>
-      <section className="vehicle h-[1000px]">
+      <section>
         <VehicleFleet />
+      </section>
+      <section>
+        <QualityForClient />
+      </section>
+      <section>
+        <FeaturesHighlight />
+      </section>
+      <section>
+        <Testimonials />
+      </section>
+      <section>
+        <StatsSection />
+      </section>
+      <section>
+      <CarBrandSlider />
       </section>
     </div>
   );

@@ -1,0 +1,11 @@
+@media (max-width: 768px) {
+    .contact {
+        .row {
+            flex-direction: column;
+        }
+
+        address.s1 span {
+            font-size: 14px !important;
+        }
+    }
+}

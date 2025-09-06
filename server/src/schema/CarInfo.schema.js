@@ -56,7 +56,7 @@ const CarInfoSchema = mongoose.Schema(
       },
     ],
     dailyPrice: {
-      type: String,
+      type: Number,
       required: true,
     },
     isActive: {

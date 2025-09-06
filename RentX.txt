@@ -1,8 +1,23 @@
 
-car-Renter 01
-username Rama Cabrera
-password rama431908Cabrea
-email ramaCab1995@gmail.com
+car-Renter:
+1)TahirSoltanov
+  soltanov3490@gmil.com
+  micah90431Mcclure
+2)JohnSpinozivc
+  johnSpivc@gmail.com
+  jhnspVic2359
+
+
+customer:
+1)JanetHarrington
+  jntHarr45@gmail.com
+  jntHrr454647
+2)RasimTaghiyev
+  fexamailinator@gmail.com
+  fcg322ffn
+
+
+
 
 
 admin 01
@@ -11,12 +26,8 @@ email levDixon1990@gmail.com
 password LevDixon1298
 
 
-
-customer 01
-username Micah Mcclure
-email micahMcclure3490@gmil.com
-password micah90431Mcclure
-
 albion MongoDB: 
 password: x2Fud58YpCxN7Z5T
 Mongo_URL: mongodb+srv://albionlast628:<db_password>@cluster01.ndjqn0f.mongodb.net/?retryWrites=true&w=majority&appName=Cluster01
+
+

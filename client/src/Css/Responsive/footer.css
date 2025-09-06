@@ -1,0 +1,19 @@
+@media (max-width: 768px) {
+    .footer {
+        .footer-content {
+            flex-direction: column;
+            border: none;
+        }
+
+        .social-links {
+           display: flex;
+           flex-direction: row;
+           align-items: center;
+           justify-content: left;
+        }
+
+        .ft {
+            margin-bottom: 20px;
+        }
+    }
+}

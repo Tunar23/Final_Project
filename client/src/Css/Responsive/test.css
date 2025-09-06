@@ -1,0 +1,7 @@
+@media (max-width: 768px) {
+    .test {
+        .test-content {
+             flex-direction: column !important;
+        }
+    }
+}

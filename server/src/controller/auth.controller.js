@@ -3,71 +3,78 @@ const UserInfoModel = require("../model/UserInfo.model");
 const bcrypt = require("bcrypt");
 const { generateAccessToken, generateRefreshToken } = require("../utils/token");
 
-
-const login = async (req, res) => {
+const loginUser = async (req, res) => {
   const { username, password } = req.body;
 
   try {
-    const user = await UserInfoModel.findOne({ username });
+    const user = await UserInfoModel.findOne({ username, isDelete: false });
     if (!user) {
-      return res.status(401).json({ message: "Invalid credentials" });
-    }
-    const match = await bcrypt.compare(password, user.password);
-    if (!match) {
-      return res.status(401).json({ message: "Invalid credentials" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    const accessToken = generateAccessToken({ username: user.username });
-    const refreshToken = generateRefreshToken({ username: user.username });
-
-    const isProduction = config.node_env === "production";
-
-    res.cookie("accessToken", accessToken, {
-      httpOnly: true,
-      maxAge: 60 * 60 * 1000, // 1 saat
-      secure: isProduction,
-      sameSite: isProduction ? "strict" : "none",
-    });
-
-    res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 gün
-      secure: isProduction,
-      sameSite: isProduction ? "strict" : "none",
-    });
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      return res.status(401).json({ message: "Invalid password" });
+    }
 
     res.json({
       message: "Login successful",
       user: {
-        username: user.username,
         _id: user._id,
+        username: user.username,
+        email: user.email,
+        role: user.role,
       },
+      token: generateAccessToken,
     });
   } catch (error) {
-    console.error("Login error:", error);
-    res.status(500).json({
-      message: "Internal Server Error",
-      error: error.message,
-    });
+    console.error(error);
+    res.status(500).json({ message: "Login failed" });
   }
 };
 
-const current_user = (req, res) => {
-  const user = req.user;
+const register = async (req, res) => {
   try {
-    res.status(200).json({
-      message: "User is authorized",
-      user,
+    const { username, email, password, role } = req.body;
+
+    if (!username || !email || !password) {
+      return res.status(400).json({ message: "Bütün sahələr doldurulmalıdır" });
+    }
+
+    const existingUser = await UserInfoModel.findOne({ email });
+    if (existingUser) {
+      return res
+        .status(400)
+        .json({ message: "Bu email ilə artıq qeydiyyat var" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const newUser = new UserInfoModel({
+      username,
+      email,
+      password: hashedPassword,
+      role: role || "Customer",
+    });
+
+    await newUser.save();
+
+    res.status(201).json({
+      message: "Qeydiyyat uğurla tamamlandı",
+      user: {
+        id: newUser._id,
+        username: newUser.username,
+        email: newUser.email,
+        role: newUser.role,
+      },
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Internal server error",
-      error: error,
-    });
+    console.error("Register error:", error);
+    res.status(500).json({ message: "Serverdə xəta baş verdi" });
   }
 };
 
 module.exports = {
-  login,
-  current_user,
+  loginUser,
+  register,
 };

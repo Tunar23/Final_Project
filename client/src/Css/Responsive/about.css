@@ -1,0 +1,30 @@
+@media (max-width: 768px) {
+    .banner {
+        h2 {
+            margin: 0px;
+        }
+    }
+    .about {
+       .row {
+         flex-direction: column !important;
+
+         .about-ctn {
+            margin-block: 18px;
+            padding: 0px;
+            h2 {
+                font-size: 20px;
+                width: 300px;
+                max-width: 300px;
+                line-height: 30px;
+            }
+
+            p{
+                width: 300px;
+                max-width: 300px;
+                font-size: 14px;
+                font-weight: 600;
+            }
+         }
+       }
+    }
+}
